@@ -1,6 +1,6 @@
 "use client";
 
-import { useState } from "react";
+
 import Link from "next/link";
 import { useStore } from "@/components/StoreProvider";
 import { STATUSES } from "@/lib/data";
@@ -15,10 +15,10 @@ const NEXT_LABEL = { Received: "Pick items", Picked: "Pack", Packed: "Ship" };
 
 export default function Orders() {
   const { orders, products, advanceOrder, createRandomOrder } = useStore();
-  const [error, setError] = useState("");
+
   const name = (id) => products.find((p) => p.id === id)?.name || "Removed product";
 
-  const move = (id) => setError(advanceOrder(id) || "");
+  const move = advanceOrder;
 
   return (
     <div className="space-y-5 max-w-[1400px]">
@@ -29,13 +29,6 @@ export default function Orders() {
         </div>
         <button className="btn btn-primary" onClick={createRandomOrder}>+ Simulate new order</button>
       </header>
-
-      {error && (
-        <div className="panel p-3 border-red-500/50 text-red-300 text-sm flex justify-between gap-3">
-          {error}
-          <button onClick={() => setError("")} className="text-[var(--muted)]">Dismiss</button>
-        </div>
-      )}
 
       <div className="grid sm:grid-cols-2 xl:grid-cols-4 gap-4">
         {STATUSES.map((s) => {

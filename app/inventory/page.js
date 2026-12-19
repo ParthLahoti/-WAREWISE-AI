@@ -21,12 +21,12 @@ export default function Inventory() {
       `${p.sku} ${p.name} ${p.bin}`.toLowerCase().includes(q.toLowerCase())
   );
 
-  const submit = (e) => {
+  const submit = async (e) => {
     e.preventDefault();
     if (!form.sku.trim() || !form.name.trim()) return setError("SKU and name are required.");
     if (products.some((p) => p.sku.toLowerCase() === form.sku.trim().toLowerCase()))
       return setError("That SKU already exists.");
-    addProduct({ ...form, sku: form.sku.trim(), name: form.name.trim(), qty: Number(form.qty), daily: Number(form.daily) });
+    if (!await addProduct({ ...form, sku: form.sku.trim(), name: form.name.trim(), qty: Number(form.qty), daily: Number(form.daily) })) return;
     setForm(empty);
     setError("");
     setShowForm(false);
